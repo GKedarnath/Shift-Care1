@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f4f3ec">
+    <title data-i18n="pageTitle">Shift Care</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Shift Care home" data-i18n-aria="brandHome">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>shift<span class="brand-light">care</span></span>
+        </a>
+        <div class="topbar-actions">
+          <label class="language-control">
+            <span class="language-symbol" aria-hidden="true">文</span>
+            <span id="language-label" class="language-label" data-i18n="language">Language</span>
+            <select id="language-select" aria-labelledby="language-label">
+              <option value="en">English</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="hi">हिन्दी</option>
+            </select>
+          </label>
+          <button id="notifications-button" class="quiet-button" type="button">
+            <span class="notification-dot" aria-hidden="true"></span>
+            <span id="notifications-label" data-i18n="enableReminders">Enable reminders</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="welcome" aria-labelledby="page-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="welcomeEyebrow">A LITTLE CARE GOES A LONG WAY</span></p>
+          <h1 id="page-title"><span data-i18n="welcomeTitleFirst">Your shift.</span><br><span data-i18n="welcomeTitleSecond">Your pace.</span></h1>
+          <p class="subheading" data-i18n="welcomeSubtitle">Gentle reminders to drink, eat and catch your breath while you’re out there.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <span class="art-orbit orbit-outer"></span>
+          <span class="art-orbit orbit-inner"></span>
+          <span class="art-sun">+</span>
+          <span class="art-leaf leaf-one"></span>
+          <span class="art-leaf leaf-two"></span>
+        </div>
+      </section>
+
+      <section class="shift-panel panel" aria-labelledby="shift-heading">
+        <div class="shift-panel-top">
+          <div class="shift-title">
+            <span class="shift-icon" aria-hidden="true">↗</span>
+            <div>
+              <p class="shift-kicker" data-i18n="workday">YOUR WORKDAY</p>
+              <h2 id="shift-heading" data-i18n="todayShift">Today’s shift</h2>
+            </div>
+          </div>
+          <span id="shift-status" class="status-pill" data-i18n="shiftNotStarted">Not started</span>
+        </div>
+        <div class="shift-summary">
+          <div>
+            <span class="metric-label" data-i18n="timeOnShift">TIME ON SHIFT</span>
+            <strong id="shift-time" class="metric-value">—</strong>
+          </div>
+          <div>
+            <span class="metric-label" data-i18n="ordersLogged">ORDERS LOGGED</span>
+            <strong id="order-count" class="metric-value">0</strong>
+          </div>
+          <div class="shift-note">
+            <span class="note-sparkle" aria-hidden="true">✳</span>
+            <span data-i18n="pauseIsWork">A pause is part of the work.</span>
+          </div>
+        </div>
+        <div class="shift-panel-bottom">
+          <button id="shift-button" class="primary-button" type="button">
+            <span data-i18n="startShift">Start my shift</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="shift-footnote" data-i18n="shiftSavedHere">Your shift stays on this device.</p>
+        </div>
+      </section>
+
+      <section class="care-grid" aria-label="Hydration and meal reminders" data-i18n-aria="careSection">
+        <article class="care-card hydration-card">
+          <div class="care-card-heading">
+            <span class="card-icon water-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5S6.5 10 6.5 14.3a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5Z" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 14.5c0 1.4 1 2.5 2.4 2.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <p class="eyebrow" data-i18n="hydration">HYDRATION</p>
+            <span class="card-step">01</span>
+          </div>
+          <h2 data-i18n="waterHeading">Keep your bottle close.</h2>
+          <p id="water-copy" class="card-copy"></p>
+          <div class="hydration-progress">
+            <div class="progress-track" role="progressbar" aria-label="Completed orders toward next water reminder" data-i18n-aria="waterProgress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+              <span id="water-progress"></span>
+            </div>
+            <span class="progress-count"><span id="orders-to-water"></span></span>
+          </div>
+          <button id="order-button" class="secondary-button" type="button" disabled>
+            <span class="button-plus" aria-hidden="true">+</span><span data-i18n="logOrder">Log a completed order</span>
+          </button>
+        </article>
+
+        <article class="care-card meal-card">
+          <div class="care-card-heading">
+            <span class="card-icon meal-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="eyebrow" data-i18n="mealBreak">MEAL BREAK</p>
+            <span class="card-step">02</span>
+          </div>
+          <h2 data-i18n="mealHeading">Make time to refuel.</h2>
+          <p id="meal-copy" class="card-copy"></p>
+          <div class="meal-controls">
+            <label class="interval-label" for="meal-interval" data-i18n="remindEvery">Remind me every</label>
+            <select id="meal-interval">
+              <option value="180" data-i18n="threeHours">3 hours</option>
+              <option value="240" selected data-i18n="fourHours">4 hours</option>
+              <option value="300" data-i18n="fiveHours">5 hours</option>
+            </select>
+          </div>
+          <button id="meal-break-button" class="secondary-button" type="button" disabled>
+            <span data-i18n="tookMealBreak">I took a meal break</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </article>
+      </section>
+
+      <section class="places-panel panel" aria-labelledby="places-heading">
+        <div class="places-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="takeAMoment">TAKE A MOMENT</span></p>
+          <h2 id="places-heading" data-i18n="placesHeading">A good place to pause.</h2>
+          <p class="places-intro" data-i18n="placesIntro">Find mapped water fountains, food spots and places to rest near you.</p>
+        </div>
+        <div class="places-search">
+          <span class="places-symbol" aria-hidden="true">⌖</span>
+          <div class="location-copy">
+            <strong data-i18n="nearbyStop">Find a nearby stop</strong>
+            <span data-i18n="locationPrivacy">Uses your location only when you ask</span>
+          </div>
+          <button id="places-button" class="secondary-button places-button" type="button">
+            <span data-i18n="findPlaces">Find places</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p id="places-status" class="helper-text" role="status" data-i18n="nearbySource">Nearby results come from OpenStreetMap.</p>
+        <ul id="places-list" class="places-list" aria-live="polite"></ul>
+        <p class="attribution"><span data-i18n="mapData">Map data ©</span> <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" data-i18n="osmContributors">OpenStreetMap contributors</a><span data-i18n="placeDisclaimer">. Hours and access can change; please check before heading over.</span></p>
+      </section>
+
+      <div id="app-message" class="app-message" role="status" aria-live="polite"></div>
+      <footer>
+        <span class="footer-mark" aria-hidden="true">+</span>
+        <span data-i18n="footerTagline">Built for the people who keep the city moving.</span>
+        <span class="footer-disclaimer" data-i18n="footerDisclaimer">A reminder, not medical or emergency advice.</span>
+      </footer>
+    </main>
+  </body>
+</html>
